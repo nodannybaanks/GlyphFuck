@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glyphfuck"
+version = "0.1.1"
+description = "Deterministic ASCII art DSL - explicit geometry, reproducible output"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0", "ruff>=0.5.0"]
+
+[project.scripts]
+glyphfuck = "glyphfuck.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["glyphfuck*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100

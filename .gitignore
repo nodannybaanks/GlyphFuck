@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+dist/
+build/
+*.whl
+.repo-engine.toml
+
+# Local development scratch files (kept on disk, not published)
+debug_*.py
+fix_*.py
+test_glyph_i_debug.py
+test_line.py
