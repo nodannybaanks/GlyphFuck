@@ -1,21 +1,21 @@
 # GlyphFuck
 
-**Deterministic ASCII geometry DSL — explicit intent, reproducible rendering, structural checks.**
+**DSL geometrico ASCII determinista — intencion explicita, rendering reproducible, validacion estructural.**
 
-GlyphFuck exists for cases where a model or human can describe what an ASCII artifact should contain but direct character-by-character generation is too fragile. The DSL makes geometry explicit; the renderer does not guess.
+GlyphFuck existe para casos donde un modelo o humano puede describir que debe contener un artefacto ASCII pero la generacion caracter por caracter directa es fragil. El DSL hace la geometria explicita; el renderer no adivina.
 
 ```text
-intent
+intencion
   ↓
-GlyphFuck source
+fuente GlyphFuck
   ↓
 parser / AST
   ↓
-deterministic renderer
+renderer determinista
   ↓
-exact rectangular text canvas
+canvas de texto rectangular exacto
   ↓
-structural validation
+validacion estructural
 ```
 
 ## Quickstart
@@ -26,13 +26,13 @@ glyphfuck render examples/openisy.gf
 glyphfuck check examples/openisy.gf
 ```
 
-You can also invoke the package directly:
+Tambien puedes invocar el paquete directamente:
 
 ```bash
 python -m glyphfuck render examples/diagram.gf
 ```
 
-## Small example
+## Ejemplo pequeno
 
 ```glyphfuck
 canvas 16 5 fill " "
@@ -48,9 +48,9 @@ expect text "III"
 render
 ```
 
-`expect text` is a **logical composition check**: it verifies that the program contains the requested text placement. It does not search the raster for the literal source string, because defined glyphs render as geometry rather than as their names.
+`expect text` es una **verificacion de composicion logica**: verifica que el programa contiene el placement de texto solicitado. No busca la cadena fuente literal en el raster, porque los glyphs definidos renderizan como geometria, no como sus nombres.
 
-## Core syntax
+## Sintaxis central
 
 ```text
 canvas WIDTH HEIGHT [fill "c"]
@@ -62,7 +62,7 @@ glyph NAME WIDTH HEIGHT [anchor top_left|center|baseline_left]
   fill X Y WIDTH HEIGHT "c"
 end
 
-# After NAME has been defined, the historical placement syntax is:
+# Despues de que NAME ha sido definido, la sintaxis historica de placement es:
 glyph NAME X Y [anchor top_left|center|baseline_left]
 
 point X Y ["c"]
@@ -86,37 +86,37 @@ expect bounds
 render
 ```
 
-Coordinates and shift values may be negative; drawing is clipped unless `expect bounds` makes clipping a failing contract. Draw/fill characters must be exactly one printable Unicode character.
+Las coordenadas y valores de shift pueden ser negativos; el dibujado se recorta a menos que `expect bounds` haga del recorte un contrato fallido. Los caracteres de draw/fill deben ser exactamente un caracter Unicode imprimible.
 
-### Historical `glyph` ambiguity
+### Ambiguedad historica de `glyph`
 
-GlyphFuck 0.1 used the same word for definitions and placements. Version 0.1.1 preserves that syntax without silently guessing:
+GlyphFuck 0.1 usaba la misma palabra para definiciones y placements. La version 0.1.1 preserva esa sintaxis sin adivinar:
 
-- the first `glyph A ...` defines `A` and must end with `end`;
-- after `A` exists, `glyph A X Y` places it;
-- forward placement and glyph redefinition are intentionally rejected.
+- el primer `glyph A ...` define `A` y debe terminar con `end`;
+- despues de que `A` existe, `glyph A X Y` lo ubica;
+- el placement forward y la redefinicion de glyphs se rechazan intencionalmente.
 
-This keeps old files working while preventing the parser from consuming the remainder of a file while searching for a missing `end`.
+Esto mantiene los archivos viejos funcionando mientras previene que el parser consuma el resto de un archivo buscando un `end` faltante.
 
-## Anchors
+## Anclas
 
-- `top_left`: `(x, y)` is the top-left of the object.
-- `center`: `(x, y)` is the center of the object's raster footprint.
-- `baseline_left`: `x` is the left edge and `y` is the bottom row/baseline.
+- `top_left`: `(x, y)` es la esquina superior izquierda del objeto.
+- `center`: `(x, y)` es el centro del footprint raster del objeto.
+- `baseline_left`: `x` es el borde izquierdo e `y` es la fila base.
 
-For plain fallback text, characters are contiguous. `spacing N` is applied between defined geometric glyphs.
+Para texto plain, los caracteres son contiguos. `spacing N` se aplica entre glyphs geometricos definidos.
 
-## Expectations
+## Expectativas
 
-`expect width N` and `expect height N` check the final rendered canvas dimensions (therefore transforms such as `rotate_90` matter).
+`expect width N` y `expect height N` verifican las dimensiones finales del canvas renderizado (por lo tanto transformaciones como `rotate_90` importan).
 
-`expect text "..."` checks the logical `text` operation, not a literal substring in a geometric raster.
+`expect text "..."` verifica la operacion logica `text`, no un substring literal en un raster geometrico.
 
-`expect glyphs_distinct ...` rasterizes the named glyph definitions and fails when two have identical geometry and dimensions.
+`expect glyphs_distinct ...` rasteriza las definiciones de glyphs y falla cuando dos tienen geometria y dimensiones identicas.
 
-`expect no_overlap` checks collisions between semantic `text`/`glyph` placements. Primitive geometry such as arrows touching box borders is deliberately excluded; those contacts are often intentional.
+`expect no_overlap` verifica colisiones entre placements semanticos `text`/`glyph`. La geometria primitiva como flechas tocando bordes de box se excluye deliberadamente; esos contactos suelen ser intencionales.
 
-`expect bounds` upgrades any source-space clipping risk to an error. Without the contract, clipping remains deterministic and is reported as a warning by `check`.
+`expect bounds` promueve cualquier riesgo de clipping en espacio fuente a error. Sin el contrato, el clipping sigue siendo determinista y se reporta como warning por `check`.
 
 ## CLI
 
@@ -131,41 +131,41 @@ glyphfuck fmt FILE.gf --write
 glyphfuck --version
 ```
 
-`fmt` is conservative in 0.1.1: it validates the source, normalizes line endings, and removes trailing whitespace. It does not rewrite AST structure.
+`fmt` es conservador en 0.1.1: valida la fuente, normaliza finales de linea y elimina espacios trailing. No reescribe la estructura del AST.
 
-## Included examples
+## Ejemplos incluidos
 
 ### OPENISY
 
-`examples/openisy.gf` defines geometric glyphs for `OPENISY`, composes them, and validates size, logical text, non-overlap, and distinct `I/S/Y` geometry.
+`examples/openisy.gf` define glyphs geometricos para `OPENISY`, los compone y valida size, texto logico, no-overlap y geometria distinta de `I/S/Y`.
 
 ```bash
 glyphfuck render examples/openisy.gf
 glyphfuck check examples/openisy.gf
 ```
 
-### Architecture diagram
+### Diagrama de arquitectura
 
-`examples/diagram.gf` demonstrates boxes, labels, connectors, anchors, and bounds validation.
+`examples/diagram.gf` demuestra boxes, labels, conectores, anclas y validacion de bounds.
 
 ```bash
 glyphfuck render examples/diagram.gf
 glyphfuck check examples/diagram.gf
 ```
 
-## Development
+## Desarrollo
 
 ```bash
 python -m pip install -e ".[dev]"
 pytest -q
 ```
 
-The 0.1.1 package ships with a regression suite covering parser ambiguity, fill semantics, glyph rendering, anchors, transforms, clipping, logical text expectations, distinctness, overlap, examples, and deterministic output.
+El paquete 0.1.1 incluye una suite de regresion que cubre ambiguedad del parser, semantica de fill, rendering de glyphs, anclas, transformaciones, clipping, expectativas de texto logico, distinctness, overlap, examples y output determinista.
 
-## Design boundary
+## Limite de diseno
 
-GlyphFuck does **not** claim to judge whether ASCII art is aesthetically good or semantically recognizable to a human. It provides deterministic geometry and explicit structural contracts that a human, model, snapshot test, OCR system, or other evaluator can inspect.
+GlyphFuck **no** pretende juzgar si el arte ASCII es esteticamente bueno o semanticamente reconocible a un humano. Proporciona geometria determinista y contratos estructurales explicitos que un humano, modelo, snapshot test, sistema OCR u otro evaluador pueden inspeccionar.
 
-## License
+## Licencia
 
 MIT
